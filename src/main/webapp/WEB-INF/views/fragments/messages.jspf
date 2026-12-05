@@ -1,0 +1,20 @@
+<c:if test="${not empty requestScope.erreur}">
+    <div class="alert alert-erreur">
+        <span>&#9888;</span>
+        <div><c:out value="${requestScope.erreur}"/></div>
+    </div>
+</c:if>
+<c:if test="${not empty sessionScope.succes}">
+    <div class="alert alert-succes">
+        <span>&#10003;</span>
+        <div><c:out value="${sessionScope.succes}"/></div>
+    </div>
+    <c:remove var="succes" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.erreur}">
+    <div class="alert alert-erreur">
+        <span>&#9888;</span>
+        <div><c:out value="${sessionScope.erreur}"/></div>
+    </div>
+    <c:remove var="erreur" scope="session"/>
+</c:if>

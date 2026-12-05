@@ -1,0 +1,102 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<fmt:setLocale value="fr_FR"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="utilisateur" value="${sessionScope.utilisateur}"/>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${empty pageTitle ? 'Gestion commerciale' : pageTitle} - VentePro</title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-logo">VP</span>
+            <div>
+                <strong>VentePro</strong>
+                <small>Gestion commerciale</small>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-section">Pilotage</div>
+            <a href="${ctx}/app/dashboard" class="${activeMenu == 'dashboard' ? 'active' : ''}">
+                <span class="ico">&#9636;</span> Tableau de bord
+            </a>
+
+            <c:if test="${utilisateur.role == 'ADMIN' || utilisateur.role == 'COMMERCIAL' || utilisateur.role == 'MAGASINIER'}">
+                <div class="nav-section">Ventes</div>
+            </c:if>
+
+            <c:if test="${utilisateur.role == 'ADMIN' || utilisateur.role == 'COMMERCIAL'}">
+                <a href="${ctx}/app/clients" class="${activeMenu == 'clients' ? 'active' : ''}">
+                    <span class="ico">&#128101;</span> Clients
+                </a>
+            </c:if>
+
+            <c:if test="${utilisateur.role == 'ADMIN' || utilisateur.role == 'COMMERCIAL' || utilisateur.role == 'MAGASINIER'}">
+                <a href="${ctx}/app/produits" class="${activeMenu == 'produits' ? 'active' : ''}">
+                    <span class="ico">&#128230;</span> Produits &amp; stock
+                </a>
+                <a href="${ctx}/app/commandes" class="${activeMenu == 'commandes' ? 'active' : ''}">
+                    <span class="ico">&#128203;</span> Commandes
+                </a>
+            </c:if>
+
+            <c:if test="${utilisateur.role == 'ADMIN' || utilisateur.role == 'MAGASINIER'}">
+                <a href="${ctx}/app/livraisons" class="${activeMenu == 'livraisons' ? 'active' : ''}">
+                    <span class="ico">&#128666;</span> Bons de livraison
+                </a>
+            </c:if>
+
+            <c:if test="${utilisateur.role == 'ADMIN' || utilisateur.role == 'COMPTABLE' || utilisateur.role == 'COMMERCIAL'}">
+                <div class="nav-section">Finance</div>
+                <a href="${ctx}/app/factures" class="${activeMenu == 'factures' ? 'active' : ''}">
+                    <span class="ico">&#129534;</span> Factures
+                </a>
+                <c:if test="${utilisateur.role == 'ADMIN' || utilisateur.role == 'COMPTABLE'}">
+                    <a href="${ctx}/app/reglements" class="${activeMenu == 'reglements' ? 'active' : ''}">
+                        <span class="ico">&#128176;</span> Règlements
+                    </a>
+                </c:if>
+            </c:if>
+
+            <c:if test="${utilisateur.role == 'ADMIN'}">
+                <div class="nav-section">Administration</div>
+                <a href="${ctx}/app/utilisateurs" class="${activeMenu == 'utilisateurs' ? 'active' : ''}">
+                    <span class="ico">&#9881;</span> Utilisateurs
+                </a>
+            </c:if>
+        </nav>
+
+        <div class="sidebar-foot">
+            JEE &middot; Servlets / JSP / JDBC<br>
+            Microsoft SQL Server &middot; Tomcat 10
+        </div>
+    </aside>
+
+    <div class="contenu">
+        <header class="topbar">
+            <div>
+                <h1>${empty pageTitle ? 'Gestion commerciale' : pageTitle}</h1>
+                <c:if test="${not empty pageSubtitle}">
+                    <p class="topbar-sub">${pageSubtitle}</p>
+                </c:if>
+            </div>
+            <div class="userbox">
+                <div class="avatar">${fn:substring(utilisateur.prenom, 0, 1)}${fn:substring(utilisateur.nom, 0, 1)}</div>
+                <div class="infos">
+                    <strong><c:out value="${utilisateur.prenom}"/> <c:out value="${utilisateur.nom}"/></strong>
+                    <span><c:out value="${utilisateur.roleLibelle}"/></span>
+                </div>
+                <a class="logout" href="${ctx}/logout">Déconnexion</a>
+            </div>
+        </header>
+
+        <main class="page">
+            <%@ include file="/WEB-INF/views/fragments/messages.jspf" %>

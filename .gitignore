@@ -1,0 +1,9 @@
+target/
+out/
+*.iml
+.idea/
+*.war
+*.class
+
+# Identifiants locaux de la base (surcharger par DB_USER / DB_PASSWORD)
+src/main/resources/db.properties

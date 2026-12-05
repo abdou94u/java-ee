@@ -1,0 +1,8 @@
+# Modele de configuration JDBC.
+# Copier ce fichier vers db.properties (non versionne) puis adapter les valeurs :
+#   copy src\main\resources\db.properties.example src\main\resources\db.properties
+# Les variables d'environnement DB_URL / DB_USER / DB_PASSWORD sont prioritaires.
+db.driver=com.microsoft.sqlserver.jdbc.SQLServerDriver
+db.url=jdbc:sqlserver://localhost:1433;databaseName=VenteDB;encrypt=true;trustServerCertificate=true
+db.user=ventepro_app
+db.password=VotreMotDePasse
